@@ -1,0 +1,16 @@
+/* enablePlaceholder: 드래그 중 놓일 위치 표시선 */
+.treeViewPlaceholder {
+  height: 2px;
+  background-color: var(--primary);
+}
+
+.treeView {
+  border: 1px solid var(--line01);
+  > ul[role="list"] {
+    padding: 20px;
+    & > li {
+      padding: 0;
+      margin: 0;
+    }
+  }
+}

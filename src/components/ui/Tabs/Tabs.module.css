@@ -1,0 +1,169 @@
+.tabs {
+  display: flex;
+
+  &[data-orientation="horizontal"] {
+    flex-direction: column;
+  }
+
+  &[data-orientation="vertical"] {
+    flex-direction: row;
+  }
+}
+
+/*
+ * variant·type·size 스타일은 TabsList·TabsTrigger 자신의 data 속성(Tabs에서 Context로 전달)에 겁니다.
+ * `.tabs.variantDefault .tabsTrigger` 같은 자손 선택자를 쓰면
+ * Tabs 안에 다른 Tabs를 넣었을 때 바깥 Tabs의 스타일이 안쪽에도 적용됩니다.
+ */
+
+/* variant: default */
+.tabsList[data-variant="default"] {
+  gap: 24px;
+
+  /* type: line */
+  &[data-type="line"] {
+    position: relative;
+    &:after {
+      content: "";
+      display: block;
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 1px;
+      background: var(--line01);
+    }
+  }
+}
+
+.tabsTrigger[data-variant="default"] {
+  position: relative;
+  color: var(--font-g);
+  font-size: 20px;
+  line-height: 24px;
+  font-weight: 500;
+  padding-bottom: 12px;
+  min-height: 36px;
+  &:after {
+    content: "";
+    display: block;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: transparent;
+  }
+  &:hover {
+    border-color: var(--line02);
+    &:after {
+      background: var(--line02);
+    }
+  }
+  &[data-state="active"] {
+    color: var(--font-b);
+    font-weight: 700;
+    &:after {
+      background: var(--gradient);
+    }
+  }
+
+  /* size: sm */
+  &[data-size="sm"] {
+    font-size: 16px;
+    line-height: 20px;
+    min-height: 32px;
+  }
+}
+
+/* variant: btn */
+.tabsList[data-variant="btn"] {
+  gap: 8px;
+}
+
+.tabsTrigger[data-variant="btn"] {
+  position: relative;
+  color: var(--font-g);
+  font-size: 16px;
+  line-height: 20px;
+  padding: 12px 20px;
+  min-height: 48px;
+  background: var(--bg-box);
+  border-radius: 48px;
+  gap: 8px;
+  :global(.icon) {
+    filter: grayscale(100%);
+  }
+  :global(.text) {
+    font-weight: 500;
+  }
+  :global(.value) {
+    font-weight: bold;
+  }
+  &:hover {
+    color: var(--font-b);
+    background-color: var(--line01);
+  }
+  &[data-state="active"] {
+    color: var(--font-w);
+    background-color: var(--font-b);
+    :global(.icon) {
+      filter: grayscale(0);
+    }
+  }
+}
+
+.tabsList {
+  display: flex;
+  align-items: center;
+  width: fit-content;
+  flex-wrap: nowrap;
+  width: 100%;
+
+  &[data-orientation="vertical"] {
+    flex-direction: column;
+    width: auto;
+    height: auto;
+  }
+}
+
+.tabsTrigger {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 150ms ease,
+    color 150ms ease,
+    border-color 150ms ease,
+    box-shadow 150ms ease;
+
+  svg {
+    pointer-events: none;
+    flex-shrink: 0;
+    width: 1rem;
+    height: 1rem;
+  }
+
+  &:disabled {
+    pointer-events: none;
+    opacity: 0.5;
+  }
+}
+
+.tabsContent {
+  flex: 1;
+  outline: none;
+}
+
+/* scrollSpy: 패널을 모두 DOM에 두고 스크롤로 활성 탭만 바꿀 때 */
+.tabsScrollSpyPanel {
+  display: block;
+  outline: none;
+}
+
+.tabs[data-scroll-spy="true"] {
+}
